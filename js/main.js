@@ -181,13 +181,14 @@
   const heroFly = document.querySelector('[data-fly="hero"]');
   gsap.set('.nav', { autoAlpha: 0, y: -20 });
   gsap.set(heroTitle, { autoAlpha: 0 });
-  gsap.set('[data-hero="tag"], [data-hero="script"], .hero__pin, .hero__sp1, .hero__sp2', { autoAlpha: 0 });
+  gsap.set('[data-hero="tag"], [data-hero="script"], .hero__sp1, .hero__sp2', { autoAlpha: 0 });
   gsap.set('[data-hero="note"]', { autoAlpha: 0, y: -60, rotation: -8 });
-  gsap.set('[data-hero="plum"]', { autoAlpha: 0, y: 50 });
+  gsap.set('[data-hero="lead"], [data-hero="cta"]', { autoAlpha: 0, y: 30 });
+  gsap.set('[data-hero="sello"]', { autoAlpha: 0, scale: 0.4, rotation: -60 });
   gsap.set('[data-hero="arch"]', { clipPath: 'inset(100% 0% 0% 0%)' });
   gsap.set('[data-hero="flowers"]', { autoAlpha: 0, scale: 0.6, transformOrigin: '50% 100%' });
   gsap.set('.hero .line--h', { scaleX: 0 });
-  gsap.set('.hero .line--v, .hero__thread', { scaleY: 0 });
+  gsap.set('.hero .line--v', { scaleY: 0 });
   gsap.set('.hero__band', { scaleX: 0, transformOrigin: 'left center' });
   gsap.set('.hero__washi', { autoAlpha: 0 });
   gsap.set(heroFly, { autoAlpha: 0, x: -140, y: 60 });
@@ -198,15 +199,16 @@
     tl.to('.nav', { autoAlpha: 1, y: 0, duration: 0.7, clearProps: 'transform,opacity,visibility' }, 0.1)
       .to('.hero__band', { scaleX: 1, duration: 1, ease: 'expo.inOut' }, 0.1)
       .to('.hero .line--h', { scaleX: 1, duration: 1.1, ease: 'expo.inOut', stagger: 0.08 }, 0.2)
-      .to('.hero .line--v, .hero__thread', { scaleY: 1, duration: 1.1, ease: 'expo.inOut', stagger: 0.08 }, 0.3)
+      .to('.hero .line--v', { scaleY: 1, duration: 1.1, ease: 'expo.inOut', stagger: 0.08 }, 0.3)
       .to('[data-hero="arch"]', { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.inOut' }, 0.15)
       .add(() => { if (armado) armado.empezar(); }, 0.5)
       .to('[data-hero="tag"]', { autoAlpha: 1, duration: 0.6, stagger: 0.12 }, 0.4)
-      .to('[data-hero="note"]', { autoAlpha: 1, y: 0, rotation: -1.5, duration: 1.1, ease: 'back.out(1.4)' }, 0.55)
+      .to('[data-hero="note"]', { autoAlpha: 1, y: 0, rotation: 2, duration: 1.1, ease: 'back.out(1.4)' }, 0.9)
       .to(heroFly, { autoAlpha: 1, x: 0, y: 0, duration: 1.4, ease: 'power3.out', onComplete: () => setupButterflies.floatHero && setupButterflies.floatHero() }, 0.5)
-      .to('[data-hero="plum"]', { autoAlpha: 1, y: 0, duration: 1 }, 0.8)
+      .to('[data-hero="lead"], [data-hero="cta"]', { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12 }, 1)
+      .to('[data-hero="sello"]', { autoAlpha: 1, scale: 1, rotation: 0, duration: 1, ease: 'back.out(1.6)' }, 1.1)
       .to('[data-hero="flowers"]', { autoAlpha: 1, scale: 1, duration: 1.2, ease: 'back.out(1.2)' }, 1)
-      .to('[data-hero="script"], .hero__pin, .hero__sp1, .hero__sp2, .hero__washi', { autoAlpha: 1, duration: 0.7, stagger: 0.06 }, 1.1);
+      .to('[data-hero="script"], .hero__sp1, .hero__sp2, .hero__washi', { autoAlpha: 1, duration: 0.7, stagger: 0.06 }, 0.95);
 
     if (canSplit) {
       const split = new SplitType(heroTitle, { types: 'lines,words', lineClass: 'split-line' });
@@ -376,13 +378,17 @@
     }
   }
 
+  /* ---------- Cinta y sello: descansan cuando no se ven ---------- */
+  document.querySelectorAll('[data-cinta]').forEach((cinta) => pausarFuera(cinta));
+  if (has('.hero__sello')) pausarFuera(document.querySelector('.hero__sello'));
+
   /* ---------- Flores del hero: se mecen con el viento ---------- */
   if (has('.hero__flowers')) pausarFuera(document.querySelector('.hero__flowers'),
     [gsap.to('.hero__flowers', { rotation: 2.2, duration: 3.2, ease: 'sine.inOut', repeat: -1, yoyo: true, delay: 2.2 })]);
 
   /* ---------- Parallax suave de las piezas al hacer scroll (escritorio) ---------- */
   if (!lite) {
-    [['.hero__note', -40], ['.hero__plum', 30], ['.hero__arch', -20], ['.tortas__plum', -30], ['.historia__note', -50], ['.historia__arch', 25]].forEach(([sel, d]) => {
+    [['.hero__note', -30], ['.hero__arch', -20], ['.tortas__plum', -30], ['.historia__note', -50], ['.historia__arch', 25]].forEach(([sel, d]) => {
       if (!has(sel)) return;
       gsap.to(sel, { y: d, ease: 'none', scrollTrigger: { trigger: sel, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
@@ -441,7 +447,7 @@
 
     // Nav: al bajar desaparece. Con mouse, vuelve al acercar el puntero al borde superior;
     // en pantallas táctiles (sin mouse) vuelve al hacer scroll hacia arriba.
-    const sections = ['inicio', 'tortas', 'antojos', 'pedir', 'historia', 'contacto'].map((id) => document.getElementById(id));
+    const sections = ['inicio', 'tortas', 'antojos', 'pedir', 'historia', 'juego', 'contacto'].map((id) => document.getElementById(id));
     const navLinks = links.querySelectorAll('a');
     // Posicion de cada seccion, cacheada: leer getBoundingClientRect en cada
     // cuadro obligaba al navegador a recalcular el layout mientras se hace scroll.
@@ -501,6 +507,14 @@
         quieto = setTimeout(() => { quieto = 0; root.classList.remove('is-scrolling'); }, 160);
       }, { passive: true });
     }
+
+    // Cinta de celebraciones: el HTML trae la frase una vez; aquí se repite para que el
+    // recorrido (un cuarto de la pista) nunca deje un hueco, por ancha que sea la pantalla.
+    document.querySelectorAll('[data-cinta] .cinta__pista').forEach((pista) => {
+      const grupo = pista.firstElementChild;
+      if (!grupo) return;
+      for (let i = 0; i < 3; i++) pista.appendChild(grupo.cloneNode(true));
+    });
 
     galeria = setupGallery();
     bindQuoteForm(document.getElementById('quoteForm'), document.getElementById('formHint'), '.field');

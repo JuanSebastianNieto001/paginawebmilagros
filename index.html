@@ -78,6 +78,7 @@
         <a href="#antojos" data-scroll-to>Antojos</a>
         <a href="#pedir" data-scroll-to>Cómo pedir</a>
         <a href="#historia" data-scroll-to>Historia</a>
+        <a href="#juego" data-scroll-to>Juega</a>
         <a href="#contacto" data-scroll-to>Contacto</a>
         <a href="te-escuchamos.html" data-page-link>Te escuchamos</a>
       </nav>
@@ -103,8 +104,22 @@
 
       <!-- ===== HERO ===== -->
       <section id="inicio" class="hero">
-        <div class="hero__band" data-band></div>
-        <span class="line line--v hero__l1" data-line="v"></span>
+        <!-- Flores: van antes de la cinta para que los tallos queden escondidos detrás de ella -->
+        <img class="flowers hero__flowers" src="assets/img/flores.webp" alt="" width="640" height="1195" decoding="async" data-hero="flowers">
+        <!-- Cinta ciruela que pasa por detrás de la ventana: el JS repite la frase para que nunca se corte -->
+        <div class="cinta hero__band" data-band data-cinta aria-hidden="true">
+          <div class="cinta__pista">
+            <div class="cinta__grupo">
+              <span>cumpleaños</span><svg><use href="#sparkle"/></svg>
+              <span>bodas</span><svg><use href="#sparkle"/></svg>
+              <span>quince años</span><svg><use href="#sparkle"/></svg>
+              <span>baby shower</span><svg><use href="#sparkle"/></svg>
+              <span>grados</span><svg><use href="#sparkle"/></svg>
+              <span>primeras comuniones</span><svg><use href="#sparkle"/></svg>
+              <span>#milagrostortastematicas</span><svg><use href="#sparkle"/></svg>
+            </div>
+          </div>
+        </div>
         <span class="line line--h hero__l2" data-line="h"></span>
         <span class="line line--v hero__l3" data-line="v"></span>
         <span class="line line--h hero__l4" data-line="h"></span>
@@ -112,6 +127,7 @@
 
         <span class="tag hero__tag" data-hero="tag">Repostería artesanal · hecha a mano en casa</span>
 
+        <div class="hero__ventana">
         <!-- Mariposa: dos mitades para que aletee -->
         <div class="fly fly--hero" data-fly="hero" aria-hidden="true">
           <div class="fly__body">
@@ -138,12 +154,24 @@
           </div>
         </figure>
 
-        <span class="tag tag--serif hero__by" data-hero="tag">by Milagros · tortas temáticas</span>
-
-        <div class="note hero__note" data-drop data-rot="-1.5" data-hero="note">
-          <span class="pin pin--top" aria-hidden="true"></span>
-          <p class="note__text">no hay celebración sin una torta <em>hecha con cariño</em></p>
-          <span class="script hero__hash">#sabordehogar</span>
+        <!-- Sello de la casa: el texto gira alrededor de la cereza -->
+        <div class="sello hero__sello" data-hero="sello" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs><path id="selloArco" d="M100 100 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0"/></defs>
+            <circle cx="100" cy="100" r="97" fill="#fff8fc"/>
+            <circle cx="100" cy="100" r="93" fill="none" stroke="#48133d" stroke-width="3.2" stroke-dasharray="0.1 8.6" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="50" fill="#fbe1f3" stroke="#48133d" stroke-width="1.2"/>
+            <g class="sello__giro">
+              <text class="sello__texto" textLength="440" lengthAdjust="spacing"><textPath href="#selloArco">by Milagros · tortas temáticas · sabor de hogar ·</textPath></text>
+            </g>
+            <g stroke="#48133d" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M100 80 q4 -20 22 -26" fill="none" stroke-width="3.2"/>
+              <path d="M121 53 q13 -5 20 5 q-12 7 -20 -5z" fill="#8fb26a" stroke-width="2.4"/>
+              <circle cx="100" cy="104" r="25" fill="#d93a5a" stroke-width="3.2"/>
+              <path d="M89 95 q3 -8 11 -9" fill="none" stroke="#fff" stroke-width="4" opacity=".75"/>
+            </g>
+          </svg>
+        </div>
         </div>
 
         <svg class="sparkle hero__sp1" data-sparkle><use href="#sparkle"/></svg>
@@ -151,17 +179,18 @@
 
         <h1 class="hero__title" data-hero="title">Tortas temáticas con el <em>sabor de hogar</em></h1>
         <p class="script hero__script" data-hero="script">retomando la receta de nuestras abuelas</p>
-
-        <div class="plum hero__plum" data-hero="plum">
-          <p>Milagros tortas temáticas desea retomar el sabor de nuestras abuelas con tortas hermosas, frescas y con el delicioso sabor de hogar. Cumpleaños, bodas, baby showers y cada tema que imagines.</p>
-          <span class="script plum__hash">#milagrostortastematicas</span>
-          <a href="https://wa.me/573176476868" target="_blank" rel="noopener" class="btn btn--pink magnetic">Cotizar por WhatsApp</a>
+        <p class="hero__lead" data-hero="lead">Milagros tortas temáticas desea retomar el sabor de nuestras abuelas con tortas hermosas, frescas y con el delicioso sabor de hogar. Cumpleaños, bodas, baby showers y cada tema que imagines.</p>
+        <div class="hero__cta" data-hero="cta">
+          <a href="https://wa.me/573176476868" target="_blank" rel="noopener" class="btn btn--plum magnetic">Cotizar por WhatsApp</a>
+          <a href="#tortas" class="btn btn--ghost" data-scroll-to>Ver las tortas<svg class="btn__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
 
-        <img class="flowers hero__flowers" src="assets/img/flores.webp" alt="" width="640" height="1195" decoding="async" data-hero="flowers">
+        <div class="note hero__note" data-drop data-rot="2" data-hero="note">
+          <span class="pin pin--top" aria-hidden="true"></span>
+          <p class="note__text">no hay celebración sin una torta <em>hecha con cariño</em></p>
+          <span class="script hero__hash">#sabordehogar</span>
+        </div>
 
-        <span class="pin hero__pin" data-pin aria-hidden="true"></span>
-        <span class="thread hero__thread" aria-hidden="true"></span>
         <span class="washi hero__washi" aria-hidden="true"></span>
       </section>
 
@@ -426,10 +455,98 @@
         </div>
       </section>
 
-      <!-- ===== 05 CONTACTO ===== -->
+      <!-- ===== 05 JUEGO: ARMA LA TORTA =====
+           Todo lo que se mueve lo dibuja js/juego.js (sabores, cubiertas y adornos están en su catálogo). -->
+      <section id="juego" class="juego" data-juego>
+        <span class="line line--h juego__rule" data-line="h"></span>
+        <span class="tag juego__tag" data-drop data-rot="0">05 · Juega con Mili</span>
+        <h2 class="h2 juego__title" data-split>Arma la torta, <em>piso por piso</em></h2>
+        <svg class="sparkle juego__sp" data-sparkle><use href="#sparkle"/></svg>
+        <p class="juego__lead" data-reveal>Mili tiene la cocina llena de pedidos. Arma cada torta tal como la piden antes de que se acabe el tiempo, o pásate a «Mi torta soñada» y diseña la tuya para cotizarla.</p>
+
+        <div class="juego__escenario" data-reveal>
+          <figure class="arch juego__arch">
+            <div class="arch__inner">
+              <div class="jg-escena" data-j="escena" role="img" aria-label="Soporte de torta vacío"></div>
+              <span class="sheen" aria-hidden="true"></span>
+              <div class="jg-telon" data-j="telon">
+                <svg class="jg-telon__mili" viewBox="0 0 120 120" aria-hidden="true">
+                  <use href="#mili-face"/>
+                  <ellipse cx="47" cy="78" rx="4.2" ry="5.2" fill="#48133d"/><circle cx="48.4" cy="76.2" r="1.4" fill="#fff"/>
+                  <ellipse cx="73" cy="78" rx="4.2" ry="5.2" fill="#48133d"/><circle cx="74.4" cy="76.2" r="1.4" fill="#fff"/>
+                </svg>
+                <p class="jg-telon__titulo" data-j="telon-titulo">¿Me ayudas con los pedidos?</p>
+                <p class="jg-telon__texto" data-j="telon-texto">Arma cada torta igual a la del pedido. Tienes 60 segundos.</p>
+                <div class="jg-telon__botones">
+                  <button type="button" class="btn btn--pink" data-j="jugar">Jugar</button>
+                  <a class="jg-telon__enlace" data-j="pedir" href="https://wa.me/573176476868" target="_blank" rel="noopener" hidden>Pedir una de verdad</a>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <div class="jg-pedido" data-j="pedido" hidden>
+            <span class="pin pin--top" aria-hidden="true"></span>
+            <div class="jg-pedido__dibujo" data-j="pedido-dibujo" aria-hidden="true"></div>
+            <span class="jg-pedido__titulo" data-j="pedido-titulo">Pedido 1</span>
+          </div>
+          <div class="jg-hud" data-j="hud">
+            <div class="jg-hud__tiempo">
+              <span class="jg-hud__label">Tiempo</span>
+              <span class="jg-barra" aria-hidden="true"><span data-j="barra"></span></span>
+              <strong data-j="tiempo">60</strong>
+            </div>
+            <div class="jg-hud__dato"><span class="jg-hud__label">Puntos</span><strong data-j="puntos">0</strong></div>
+            <div class="jg-hud__dato"><span class="jg-hud__label">Tortas</span><strong data-j="entregadas">0</strong></div>
+          </div>
+        </div>
+
+        <div class="note juego__panel" data-drop data-rot="0">
+          <span class="washi juego__washi" aria-hidden="true"></span>
+          <div class="jg-modos" role="group" aria-label="Modo de juego">
+            <button type="button" class="jg-modo is-active" data-modo="reto" aria-pressed="true">Reto de Mili</button>
+            <button type="button" class="jg-modo" data-modo="libre" aria-pressed="false">Mi torta soñada</button>
+          </div>
+
+          <div class="jg-ficha">
+            <p class="jg-ficha__titulo" data-j="ficha-titulo">El pedido</p>
+            <ol class="jg-lista" data-j="lista"></ol>
+            <p class="jg-desc" data-j="desc"></p>
+            <p class="jg-aviso" data-j="aviso" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="jg-grupo">
+            <p class="jg-grupo__t">Pisos <small>de abajo hacia arriba</small></p>
+            <div class="jg-fichas" data-j="sabores"></div>
+          </div>
+          <div class="jg-fila">
+            <div class="jg-grupo">
+              <p class="jg-grupo__t">Cubierta</p>
+              <div class="jg-fichas" data-j="cubiertas"></div>
+            </div>
+            <div class="jg-grupo" data-solo="libre">
+              <p class="jg-grupo__t">Detalles</p>
+              <div class="jg-fichas" data-j="detalles"></div>
+            </div>
+          </div>
+          <div class="jg-grupo">
+            <p class="jg-grupo__t">Encima</p>
+            <div class="jg-fichas" data-j="adornos"></div>
+          </div>
+
+          <div class="jg-acciones">
+            <button type="button" class="jg-btn" data-j="quitar">Quitar <span class="jg-largo">último </span>piso</button>
+            <button type="button" class="jg-btn" data-j="limpiar">Empezar de nuevo</button>
+            <button type="button" class="jg-btn" data-j="terminar" hidden>Terminar<span class="jg-largo"> ronda</span></button>
+            <button type="button" class="jg-btn" data-j="azar" data-solo="libre">Sorpréndeme</button>
+            <a class="btn btn--plum jg-cotizar" data-j="cotizar" data-solo="libre" href="https://wa.me/573176476868" target="_blank" rel="noopener">Cotizar esta torta por WhatsApp</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 06 CONTACTO ===== -->
       <section id="contacto" class="contacto">
         <div class="contacto__copy">
-          <span class="kicker" data-reveal>05 · Cotiza tu torta</span>
+          <span class="kicker" data-reveal>06 · Cotiza tu torta</span>
           <h2 class="h2 h2--light" data-split>Cuéntanos tu idea y la <em>convertimos en torta</em></h2>
           <p class="contacto__text" data-reveal>Respondemos por WhatsApp. Pedidos con mínimo 3 días de anticipación.</p>
           <a class="contacto__phone" href="https://wa.me/573176476868" target="_blank" rel="noopener" data-reveal>+57 317 647 6868</a>
@@ -546,5 +663,6 @@
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/vendor/split-type.min.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/juego.js"></script>
 </body>
 </html>

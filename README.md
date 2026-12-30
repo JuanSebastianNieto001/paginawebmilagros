@@ -9,6 +9,7 @@ index.html              Página principal (diseño collage)
 te-escuchamos.html      Página "Te escuchamos": sugerencias y comentarios
 css/styles.css          Estilos: lienzo de 1440px escalado en escritorio, flujo apilado en celular
 js/main.js              Intro, transiciones, animaciones y Mili
+js/juego.js             Juego «Arma la torta» (sección 05): catálogo, dibujo, reto contrarreloj y modo libre
 assets/img/             Logo, mariposa, flores, jarrones, favicons e imagen para redes (og-image.jpg)
 assets/img/tortas/      24 tortas recortadas sin fondo (WebP con transparencia, máx. 440×640)
 assets/img/productos/   7 productos recortados sin fondo (WebP con transparencia, máx. 560×420)
@@ -24,6 +25,12 @@ design/                 Exports originales de los diseños (referencia)
   Al terminar, en poco más de un segundo el último cuadro se desenfoca, sube una cortina ciruela por columnas y se abre mostrando la web.
 - **Siempre arranca arriba**: al recargar, la página vuelve al hero aunque antes estuvieras más abajo o hubiera un `#ancla` en la URL.
 - **Diseño collage**: notas de papel con chinches, cinta washi, arcos fotográficos, bloques ciruela y haces de luz. En escritorio el lienzo de 1440px se escala al ancho de la pantalla; en celular (≤1000px) pasa a un flujo apilado.
+- **Inicio**: el título, el texto y los dos botones (cotizar por WhatsApp y ver las tortas) quedan en la primera pantalla,
+  junto a la ventana donde se arma la torta. Debajo corre una **cinta ciruela** con las celebraciones (cumpleaños, bodas,
+  quince años…) y sobre la esquina de la ventana gira un **sello** con una cereza. Las flores salen de detrás de la cinta.
+- **Borde de glaseado**: arriba de la página chorrea un glaseado ciruela (un SVG repetido en `.scallop--top`), y el cierre
+  de contacto es una zona ciruela con borde festoneado.
+- **Papel con grano**: el fondo y las notas llevan una textura muy suave (`--grain` y `--grain-papel` en `:root`), sin imágenes.
 - **Animaciones**: los papeles caen sobre el tablero al hacer scroll, las líneas se dibujan, los títulos suben palabra por palabra, destellos que titilan, parallax de las piezas.
 - **Mariposas**: aletean (el PNG se divide en dos alas con perspectiva 3D), flotan y vuelan por la pantalla mientras haces scroll.
 - **Jarrones**: cada jarrón se recorta del mismo PNG y se mece a su ritmo; hay pétalos que flotan desde la flor y un reflejo de luz que barre el vidrio.
@@ -37,8 +44,17 @@ design/                 Exports originales de los diseños (referencia)
 - **Galería de tortas**: 24 tortas recortadas sin fondo que flotan sobre tarjetas blancas, ciruela y rosadas.
   Se filtran por celebración (Infantiles, Bebés, Quince años, Ceremonias, Para grandes) y se ven de a 6 con flechas.
   Los colores se reparten según la posición para que nunca queden dos iguales juntos, también en celular.
-  Las fotos ocultas no se descargan hasta que se muestran.
+  Las fotos ocultas no se descargan hasta que se muestran. Cada torta se apoya en un nicho con forma de arco, el mismo
+  motivo de las ventanas.
 - **Más antojos**: sección con cupcakes, ramo de fresas, caja sorpresa, cake pops y galletas, en notas de papel con chinche.
+- **Juego «Arma la torta»** (sección 05, antes del contacto), con dos modos:
+  - *Reto de Mili*: 60 segundos para armar las tortas que van llegando como pedidos (piso por piso, de abajo hacia arriba,
+    luego cubierta y adorno). Cada torta entregada suma puntos y 3 segundos; las seguidas sin errores dan más. Los pedidos
+    empiezan con dos pisos y van creciendo. El récord se guarda en el navegador de cada persona.
+  - *Mi torta soñada*: sin reloj, hasta 5 pisos, cubierta, detalles y adorno, con botón «Sorpréndeme». El botón de
+    cotizar abre WhatsApp con la torta descrita (pisos, sabores, cubierta, adorno).
+  - En celular, durante la ronda y en el modo libre, la ventana con la torta se queda fija arriba y las piezas quedan
+    debajo, para ver siempre lo que se arma. Si la persona se va a otra sección en plena ronda, la ronda se cierra.
 - **Te escuchamos**: página aparte (enlace en el menú) donde la gente elige el tipo de mensaje, califica con corazones y escribe su sugerencia; se envía por WhatsApp. Entre páginas hay una transición de cortina, y al volver a la portada desde ahí se salta el video y baja a la sección elegida.
 - **Formulario → WhatsApp**: arma el mensaje de cotización y abre WhatsApp. Valida que la fecha tenga mínimo 3 días de anticipación.
 - **Mili, la tortica asistente**: siempre abajo a la derecha. Cada 2 segundos hace algo distinto (salta, baila, gira, saluda, guiña, mira alrededor…) y, mientras haces scroll, se inclina hacia la web y la sigue con los ojos. Muestra globos de diálogo y al tocarla abre un panel con WhatsApp, Instagram y un formulario para pedir la torta.
@@ -104,6 +120,26 @@ Qué se hizo:
 - Dancing Script solo carga los pesos 500 y 600, que son los que se usan; la torta del inicio se precarga.
 - En pantallas táctiles ya se desactivan desenfoques, sombras filtradas y haces de luz; respeta `prefers-reduced-motion`.
 
+## Juego «Arma la torta»
+
+Todo está en `js/juego.js` (no usa plugins; dibuja la torta en SVG) y sus estilos al final de `css/styles.css`
+(bloque «05 · JUEGO»). El HTML de la sección solo trae los contenedores; las piezas las crea el script.
+
+- **Sabores, cubiertas, adornos y detalles**: son las listas `SABORES`, `CUBIERTAS`, `ADORNOS` y `DETALLES` al inicio del
+  archivo. Para un sabor nuevo basta agregar una línea con `id`, `nombre` y `color`; aparece solo en el tablero, en los
+  pedidos y en el mensaje de WhatsApp. Un adorno nuevo necesita además su dibujo en `ADORNO_SVG`.
+- **Reglas**: `DURACION` (segundos de la ronda), `BONO` (segundos que da cada torta) y `MAX_PISOS` (por modo).
+- **WhatsApp**: el número está en la constante `WHATSAPP`; el texto del mensaje, en `mensajeCotizar()`.
+
+Los sabores y cubiertas actuales (vainilla, chocolate, fresa, red velvet, limón; crema blanca, arequipe, chocolate,
+crema rosada) son de muestra: hay que ajustarlos a los que Milagros ofrece de verdad.
+
+## Mover secciones en el lienzo de escritorio
+
+Cada sección tiene su `top` fijo en `css/styles.css`. Si una crece o se agrega otra, hay que correr las que siguen y
+actualizar dos variables de `:root`: `--board-h` (alto total del lienzo) y `--y-oscuro` (donde empieza la zona ciruela
+del contacto).
+
 ## Ver en local
 
 Es un sitio estático. Abre `index.html` con un servidor local, por ejemplo:
@@ -160,4 +196,5 @@ reasigna el JavaScript según la posición, así que da igual cuál pongas. Las 
 ## Pendiente
 
 - Completar la ciudad en la sección de contacto.
+- Confirmar con Milagros los sabores y cubiertas del juego (hoy son de muestra).
 - Si el sitio pasa a un dominio propio, actualizar la URL absoluta de `og:image` en `index.html`.
